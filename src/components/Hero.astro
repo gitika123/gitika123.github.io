@@ -1,0 +1,27 @@
+---
+import HeroNet from './HeroNet.astro';
+import { profile, copy } from '../data/site';
+const [first, last] = profile.name.split(' ');
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <HeroNet />
+  <div class="hero-inner">
+    <p class="mono eyebrow"><span class="rec" aria-hidden="true"></span>{copy.eyebrow}</p>
+    <h1 id="hero-title" class="name"><span class="name-line">{first}</span> <span class="name-line">{last}</span></h1>
+    <p class="pitch">{copy.pitch.before}<em>{copy.pitch.em}</em>{copy.pitch.after}</p>
+    <p class="lede">{profile.lede}</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost" href={profile.resume} target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="btn btn-ghost" href={`mailto:${profile.email}`}>Say hello</a>
+    </div>
+  </div>
+
+  <p class="hint mono" id="hint" aria-hidden="true">move to look around</p>
+  <p class="hint hint-touch mono" id="hintTouch" aria-hidden="true">tap to place the light</p>
+  <a class="scroll-cue mono" href="#about">scroll<span aria-hidden="true"></span></a>
+
+  <div class="dark" id="dark" aria-hidden="true"></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <div class="follow" id="follow" aria-hidden="true"></div>
+</section>

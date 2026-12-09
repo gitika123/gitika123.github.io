@@ -1,0 +1,43 @@
+---
+import { profile, now } from '../../data/site';
+import { sections } from '../../data/dark';
+---
+<section class="sec cv" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="ct-l">
+      <p class="eyebrow rv"><span aria-hidden="true"></span>{sections.contact.eyebrow}</p>
+      <h2 class="h2 rv" id="contact-h" set:html={sections.contact.title} />
+      <p class="lede rv" style="--i:1">{sections.contact.lede}</p>
+      <a class="card mail rv" style="--i:2" href={`mailto:${profile.email}`}>
+        <span class="mail-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg></span>
+        <span><small>Email</small><b>{profile.email}</b></span>
+        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+      </a>
+      <div class="tiles rv" style="--i:3">
+        <a class="card tile" href={profile.github} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.1-4.55-4.94 0-1.1.39-1.99 1.03-2.7-.1-.25-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.9-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.66.64.71 1.03 1.6 1.03 2.7 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          <small>GitHub</small><b>@gitika123</b><span class="sr"> (opens in new tab)</span>
+        </a>
+        <a class="card tile" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5.2 9.5h3V19h-3V9.5ZM6.7 5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM10.3 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 3 0 3.6 2 3.6 4.5V19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5Z"/></svg>
+          <small>LinkedIn</small><b>in/gitikarath</b><span class="sr"> (opens in new tab)</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="card ct-r rv" style="--i:2" aria-label="Availability">
+      <div class="card-bar"><span class="tlb r"></span><span class="tlb y"></span><span class="tlb g"></span><span class="term-path">status.txt</span></div>
+      <div class="ct-body">
+        <p class="status-line"><i class="dot" aria-hidden="true"></i>status: open to roles</p>
+        <dl class="kv">
+          {now.map((n) => <div><dt>{n.k}</dt><dd>{n.v}</dd></div>)}
+        </dl>
+        <div class="ct-act">
+          <a class="btn btn-grad" href={profile.resume} download>Download résumé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a>
+          <button class="btn btn-out" type="button" id="copyMail" data-mail={profile.email}>Copy email</button>
+        </div>
+        <p class="ct-note" id="copyNote" role="status">No form on purpose. A plain email gets a faster reply.</p>
+      </div>
+    </aside>
+  </div>
+</section>

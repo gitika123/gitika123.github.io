@@ -1,0 +1,22 @@
+---
+import SectionHead from './SectionHead.astro';
+import { papers } from '../../data/site';
+import { sections } from '../../data/dark';
+---
+<section class="sec cv" id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <SectionHead eyebrow={sections.research.eyebrow} title={sections.research.title} lede={sections.research.lede} id="research-h" />
+    <div class="res-grid">
+      {papers.map((p, i) => (
+        <article class="card res rv" style={`--i:${i}`}>
+          <p class="res-meta"><span class="vchip">{p.venue.startsWith('IEEE') ? 'PAPER' : 'RESEARCH'}</span><span>{p.venue}</span></p>
+          <h3>{p.title}</h3>
+          <p class="res-body" set:html={p.body} />
+          {p.href
+            ? <a class="rlink" href={p.href} target="_blank" rel="noopener noreferrer">Read paper <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="sr"> (opens in new tab)</span></a>
+            : <span class="soon">link coming</span>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

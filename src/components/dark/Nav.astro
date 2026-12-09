@@ -1,0 +1,23 @@
+---
+import { nav, hero } from '../../data/dark';
+import { profile } from '../../data/site';
+---
+<header class="nav-wrap">
+  <div class="nav" id="nav">
+    <a class="brand" href="#top" aria-label={`${profile.name}, back to top`}>
+      <span class="mono-av" data-i="GR" aria-hidden="true"><i class="dot"></i></span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary" id="navLinks">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <a class="pill-status" href="#contact"><i class="dot" aria-hidden="true"></i>{hero.status}</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

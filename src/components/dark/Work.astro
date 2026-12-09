@@ -1,0 +1,69 @@
+---
+import SectionHead from './SectionHead.astro';
+import MiniDiagram from './MiniDiagram.astro';
+import { projects, moreProjects } from '../../data/site';
+import { diagrams, projectTags, sections } from '../../data/dark';
+const gh = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.1-4.55-4.94 0-1.1.39-1.99 1.03-2.7-.1-.25-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.9-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.66.64.71 1.03 1.6 1.03 2.7 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>';
+const ext = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="sec cv" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <SectionHead eyebrow={sections.work.eyebrow} title={sections.work.title} lede={sections.work.lede} id="work-h">
+      <button class="btn btn-out" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreGrid">All projects <span class="count">+{moreProjects.length}</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </SectionHead>
+
+    <div class="proj-grid">
+      {projects.map((p, i) => {
+        const t = projectTags[p.name];
+        const dg = diagrams[p.name];
+        return (
+          <article class={`card proj rv ${p.featured ? 'feat' : ''}`} style={`--i:${i % 2}`}>
+            <div class="proj-top">
+              <div class="proj-t">
+                <p class="mono-l">PROJECT_{num(i)}</p>
+                <h3>{p.name}</h3>
+                <p class="proj-sub">{p.sub}</p>
+                <p class:list={["badge", p.badgeTone]}>{p.badge.replace(/^[^\w]+/u, '')}</p>
+              </div>
+              {t && <div class="proj-tag"><b>{t.tag}</b><span>{t.hint}</span></div>}
+            </div>
+            <div class="proj-body">
+              {dg && <MiniDiagram d={dg} label={`${p.name} architecture: ${dg.nodes.map((n) => n.label).join(', ')}`} />}
+              <div class="proj-info">
+                <p class="proj-desc">{p.body}</p>
+                {p.metrics && <ul class="metrics">{p.metrics.map((m) => <li><b>{m.v}</b><span>{m.l}</span></li>)}</ul>}
+                <ul class="tags">{p.tags.map((tg) => <li>{tg}</li>)}</ul>
+                <div class="proj-links">
+                  {p.links.length === 0 && <span class="soon">link coming</span>}
+                  {p.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer"><span set:html={l.label === 'Code' ? gh : ext} />{l.label === 'Code' ? 'Source' : l.label}<span class="sr"> (opens in new tab)</span></a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="more" id="moreGrid" hidden>
+      <h3 class="more-h"><span class="mono-l">MORE_WORK</span> Everything else I have built</h3>
+      <div class="more-grid">
+        {moreProjects.map((p, i) => (
+          <article class="card mp">
+            <div class="mp-top"><span class="mono-l">{String(i + 10).padStart(2, '0')}</span><span class="mchip">{p.badge}</span></div>
+            <h4>{p.name}</h4>
+            <p class="mp-sub">{p.sub}</p>
+            <p class="mp-body">{p.body}</p>
+            <ul class="tags sm">{p.tags.map((tg) => <li>{tg}</li>)}</ul>
+            <div class="proj-links">
+              {p.links.length === 0 && <span class="soon">link coming</span>}
+              {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener noreferrer"><span set:html={gh} />Source<span class="sr"> (opens in new tab)</span></a>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

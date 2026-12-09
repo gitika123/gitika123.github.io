@@ -1,0 +1,25 @@
+---
+import SectionHead from './SectionHead.astro';
+import { skills } from '../../data/site';
+import { sections, stackIcons } from '../../data/dark';
+---
+<section class="sec cv" id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <SectionHead eyebrow={sections.stack.eyebrow} title={sections.stack.title} lede={sections.stack.lede} id="stack-h" />
+    <div class="stack-grid">
+      {skills.map((s, i) => {
+        const items = s.v.split(' · ');
+        return (
+          <article class="card st rv" style={`--i:${i % 3}`}>
+            <header>
+              <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={stackIcons[s.h]} /></span>
+              <h3>{s.h}</h3>
+              <span class="st-n">{items.length}</span>
+            </header>
+            <ul>{items.map((it) => <li>{it}</li>)}</ul>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

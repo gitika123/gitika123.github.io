@@ -1,0 +1,42 @@
+---
+import SectionHead from './SectionHead.astro';
+import { jobs, education } from '../../data/site';
+import { sections } from '../../data/dark';
+const items: any[] = [
+  { kind: 'work', ...jobs[0] },
+  { kind: 'work', ...jobs[1] },
+  { kind: 'edu', ...education[0] },
+  { kind: 'work', ...jobs[2] },
+  { kind: 'edu', ...education[1] },
+];
+const eduParts = (d: string) => {
+  const parts = d.split(' · ');
+  const gpa = parts[0].startsWith('GPA') ? parts[0] : '';
+  const courses = (gpa ? parts.slice(1).join(', ') : d).split(', ');
+  return { gpa, courses };
+};
+---
+<section class="sec cv" id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <SectionHead eyebrow={sections.experience.eyebrow} title={sections.experience.title} lede={sections.experience.lede} id="exp-h" />
+    <ol class="tl">
+      {items.map((it, i) => {
+        const edu = it.kind === 'edu';
+        const e = edu ? eduParts(it.detail) : null;
+        return (
+          <li class={`tl-i ${i % 2 ? 'r' : 'l'} ${edu ? 'edu' : 'work'}`}>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="card tl-c rv">
+              <p class="tl-meta"><b>{edu ? 'EDUCATION' : 'WORK'}</b><span>· {edu ? (e?.gpa || 'Coursework') : it.when}</span></p>
+              <h3>{edu ? it.school : it.title}</h3>
+              {!edu && <p class="tl-co">{it.company}</p>}
+              {!edu && <p class="tl-sum">{it.summary}</p>}
+              {!edu && <ul class="tl-pts">{it.points.map((p: string) => <li set:html={p} />)}</ul>}
+              <ul class="tags">{(edu ? e!.courses : it.tags).map((t: string) => <li>{t}</li>)}</ul>
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

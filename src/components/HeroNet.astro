@@ -1,0 +1,42 @@
+---
+// Decorative agent-network wireframe behind the hero (desktop and mobile variants).
+---
+<svg class="net net-d" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g class="net-edges" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M300 250 L720 170" />
+    <path d="M720 170 L1120 310" />
+    <path d="M300 250 L520 640" stroke-dasharray="5 7" />
+    <path d="M720 170 L520 640" />
+    <path d="M1120 310 L1190 710" />
+    <path d="M520 640 L1190 710" stroke-dasharray="5 7" />
+    <path d="M720 170 L1190 710" stroke-dasharray="2 8" />
+  </g>
+  <g class="net-packets" fill="currentColor">
+    <circle r="3.5"><animateMotion dur="5s" repeatCount="indefinite" path="M300 250 L720 170 L1120 310 L1190 710" /></circle>
+    <circle r="3.5"><animateMotion dur="7s" begin="1.5s" repeatCount="indefinite" path="M300 250 L520 640 L1190 710" /></circle>
+  </g>
+  <g class="net-nodes">
+    <g transform="translate(300 250)"><rect x="-58" y="-20" width="116" height="40" rx="4" /><text y="5" text-anchor="middle">router</text></g>
+    <g transform="translate(720 170)"><rect x="-64" y="-20" width="128" height="40" rx="4" /><text y="5" text-anchor="middle">retriever</text></g>
+    <g transform="translate(1120 310)"><rect x="-66" y="-20" width="132" height="40" rx="4" /><text y="5" text-anchor="middle">validator</text></g>
+    <g transform="translate(520 640)"><rect x="-62" y="-20" width="124" height="40" rx="4" /><text y="5" text-anchor="middle">fallback</text></g>
+    <g transform="translate(1190 710)"><rect x="-56" y="-20" width="112" height="40" rx="4" /><text y="5" text-anchor="middle">outbox</text></g>
+  </g>
+</svg>
+<svg class="net net-m" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g class="net-edges" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M90 130 L290 190" />
+    <path d="M290 190 L110 330" />
+    <path d="M90 130 L110 330" stroke-dasharray="5 7" />
+    <path d="M110 330 L300 470" />
+    <path d="M110 330 L120 600" />
+    <path d="M120 600 L300 470" stroke-dasharray="5 7" />
+  </g>
+  <g class="net-nodes">
+    <g transform="translate(90 130)"><rect x="-50" y="-17" width="100" height="34" rx="4" /><text y="4" text-anchor="middle">router</text></g>
+    <g transform="translate(290 190)"><rect x="-54" y="-17" width="108" height="34" rx="4" /><text y="4" text-anchor="middle">retriever</text></g>
+    <g transform="translate(110 330)"><rect x="-56" y="-17" width="112" height="34" rx="4" /><text y="4" text-anchor="middle">validator</text></g>
+    <g transform="translate(300 470)"><rect x="-52" y="-17" width="104" height="34" rx="4" /><text y="4" text-anchor="middle">fallback</text></g>
+    <g transform="translate(120 600)"><rect x="-48" y="-17" width="96" height="34" rx="4" /><text y="4" text-anchor="middle">outbox</text></g>
+  </g>
+</svg>

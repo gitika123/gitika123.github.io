@@ -1,0 +1,52 @@
+---
+import { copy, skills, now } from '../../data/site';
+import { motto, hero } from '../../data/dark';
+const cards = [
+  { h: 'AI & agents', path: '/agents' },
+  { h: 'Backend', path: '/backend' },
+  { h: 'Data', path: '/data' },
+  { h: 'Cloud & delivery', path: '/cloud' },
+].map((c) => ({ ...c, items: (skills.find((s) => s.h === c.h)?.v ?? '').split(' · ') }));
+const h = copy.aboutHeading;
+const title = `${h.before.replace(/ $/, ' ')}<em>${h.em}</em>${h.after}`;
+---
+<section class="sec cv" id="about" aria-labelledby="about-h">
+  <div class="wrap about-grid">
+    <div class="about-l">
+      <p class="eyebrow rv"><span aria-hidden="true"></span>About</p>
+      <h2 class="h2 rv" id="about-h" set:html={title} />
+      {copy.about.map((p, i) => <p class="body rv" style={`--i:${i + 1}`}>{p}</p>)}
+      <p class="tag-open rv" style="--i:3"><i class="dot" aria-hidden="true"></i>{hero.status}</p>
+
+      <div class="card mini rv" style="--i:4">
+        <div class="mini-h"><span>NOW</span><span>{copy.basedLine.split(' · ')[0]}</span></div>
+        <dl class="kv">
+          {now.map((n) => <div><dt>{n.k}</dt><dd>{n.v}</dd></div>)}
+        </dl>
+      </div>
+      <figure class="card quote rv" style="--i:5">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1 5-4 6M15 7h4v4c0 3-1 5-4 6"/></svg>
+        <blockquote>{motto}</blockquote>
+        <figcaption>my working rule</figcaption>
+      </figure>
+    </div>
+    <div class="about-r">
+      <div class="skill-grid">
+        {cards.map((c, i) => (
+          <article class="card sk rv" style={`--i:${i}`}>
+            <header><h3>{c.h}</h3><span>{c.path}</span></header>
+            <ul>{c.items.map((it) => <li>{it}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <div class="card where rv" style="--i:2">
+        <span class="where-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div>
+          <h3>Based in the SF Bay Area</h3>
+          <p>Open to relocate. Looking at software engineering, backend, AI/ML, SDET and data engineering roles.</p>
+        </div>
+        <div class="where-chips"><span class="mchip">M.S. CS · SJSU</span><span class="mchip">2 IEEE papers</span></div>
+      </div>
+    </div>
+  </div>
+</section>

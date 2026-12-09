@@ -1,0 +1,75 @@
+---
+import { hero } from '../../data/dark';
+import { profile, marquee } from '../../data/site';
+const dl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
+const mail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg>';
+const heroStats = hero.stats;
+const mq = [...marquee, ...marquee];
+---
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="chip rv"><i class="dot" aria-hidden="true"></i>{hero.chip}</p>
+      <h1 id="h1" class="h1">
+        {hero.lines.map((l, i) => <span class={`hl ${l.cls}`} style={`--i:${i}`} set:html={l.html} />)}
+      </h1>
+      <p class="hero-lede rv" style="--i:2" set:html={profile.lede} />
+      <div class="cta rv" style="--i:3">
+        <a class="btn btn-grad" href="#work">View selected work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+        <a class="btn btn-out" href={profile.resume} download><span set:html={dl} />Download résumé</a>
+        <a class="btn btn-out" href={`mailto:${profile.email}`}><span set:html={mail} />Get in touch</a>
+      </div>
+      <dl class="stats rv" style="--i:4">
+        {heroStats.map((s) => (
+          <div class="stat">
+            <dt class="stat-n" data-count={'value' in s ? s.value : undefined} data-suffix={'suffix' in s ? s.suffix : ''}>{'value' in s ? `${s.value}${s.suffix}` : s.text}</dt>
+            <dd class="stat-l">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <figure class="term rv" style="--i:2" aria-label="LifeLink, my first-place hackathon project: animated agent flow from hospital to orchestrator, inventory, courier and custody">
+      <div class="term-bar"><span class="tlb r"></span><span class="tlb y"></span><span class="tlb g"></span><span class="term-path">~/projects/lifelink/agents.py</span></div>
+      <div class="term-body" id="graph">
+        <p class="gchip c-tl"><i class="dot" aria-hidden="true"></i>flow · lifelink</p>
+        <p class="gchip c-tr"><b>13+</b> agents</p>
+        <svg class="gsvg" viewBox="0 0 400 380" role="img" aria-label="LifeLink flow: a hospital request goes to the orchestrator, which asks inventory, dispatches a courier, and ends in custody with a hash-chained receipt.">
+          <defs>
+            <radialGradient id="ng" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8be9fd" stop-opacity=".35"/><stop offset="1" stop-color="#8be9fd" stop-opacity="0"/></radialGradient>
+            <linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+          </defs>
+          <g class="ring" fill="none"><circle cx="200" cy="190" r="170"/><circle cx="200" cy="190" r="118"/></g>
+          <g class="edges" fill="none">
+            <path id="e-h-o" d="M62 200 L195 175"/>
+            <path id="e-o-i" d="M195 175 L320 85"/>
+            <path id="e-o-c" d="M195 175 L320 285"/>
+            <path id="e-c-k" d="M320 285 L205 335"/>
+            <path id="e-k-h" class="dash" d="M205 335 L62 200"/>
+          </g>
+          <g class="nodes">
+            <g class="nd" data-n="h"><circle class="halo" cx="62" cy="200" r="38"/><circle class="body" cx="62" cy="200" r="19"/><circle class="core" cx="62" cy="200" r="5"/><text x="62" y="240" text-anchor="middle">hospital</text></g>
+            <g class="nd big" data-n="o"><circle class="halo" cx="195" cy="175" r="48"/><circle class="body" cx="195" cy="175" r="25"/><circle class="core" cx="195" cy="175" r="7"/><text x="195" y="222" text-anchor="middle">orchestrator</text></g>
+            <g class="nd" data-n="i"><circle class="halo" cx="320" cy="85" r="38"/><circle class="body" cx="320" cy="85" r="19"/><circle class="core" cx="320" cy="85" r="5"/><text x="320" y="125" text-anchor="middle">inventory</text></g>
+            <g class="nd" data-n="c"><circle class="halo" cx="320" cy="285" r="38"/><circle class="body" cx="320" cy="285" r="19"/><circle class="core" cx="320" cy="285" r="5"/><text x="320" y="325" text-anchor="middle">courier</text></g>
+            <g class="nd" data-n="k"><circle class="halo" cx="205" cy="335" r="38"/><circle class="body" cx="205" cy="335" r="19"/><circle class="core" cx="205" cy="335" r="5"/><text x="205" y="375" text-anchor="middle">custody</text></g>
+          </g>
+          <g id="pkts"><circle class="pkt" r="4.5" cx="-20" cy="-20"/><circle class="pkt2" r="9" cx="-20" cy="-20"/></g>
+        </svg>
+        <p class="gchip c-bl" id="gStatus" aria-live="off"><i class="dot" aria-hidden="true"></i><span>hospital request received</span></p>
+      </div>
+      <dl class="cells">
+        {hero.cells.map((c) => <div class="cell"><dt>{c.k}</dt><dd>{c.v}</dd></div>)}
+      </dl>
+      <p class="fchip f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>{hero.chips[0]}</p>
+      <p class="fchip f2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>{hero.chips[1]}</p>
+      <a class="term-link" href="#work">See the LifeLink project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Tools I use">
+  <ul class="mq-track">
+    {mq.map((m, i) => <li aria-hidden={i >= marquee.length ? 'true' : undefined}><i></i>{m}</li>)}
+  </ul>
+</div>

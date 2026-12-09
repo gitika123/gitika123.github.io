@@ -1,0 +1,44 @@
+---
+import type { Project } from '../data/site';
+interface Props { project: Project; big?: boolean }
+const { project: p, big = false } = Astro.props;
+const id = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// The source badge may start with an emoji; the design uses plain text badges.
+const badge = p.badge.replace(/^[^\p{L}\p{N}]+/u, '');
+const tone = p.badgeTone ? `badge-${p.badgeTone}` : '';
+const tags = p.tags.join(' · ');
+// Case file text: the project body, one sentence per log line.
+const lines = p.body.split(/(?<=\.)\s+(?=[A-Z0-9])/);
+---
+<article class={`card${big ? ' card-hero' : ''}`} data-id={id} data-cats={p.cats.join(' ')}>
+  <p class={`badge mono ${tone}`}>{badge}</p>
+  <h3 class="card-title"><button class="card-open" type="button" aria-haspopup="dialog">{p.name}<span class="sr"> case file</span></button></h3>
+  <p class="card-sub">{p.sub}</p>
+  <p class="card-body">{p.body}</p>
+  {p.metrics && (
+    <ul class="metrics" aria-label={`${p.name} numbers`}>
+      {p.metrics.map(m => <li><b>{m.v}</b><span>{m.l}</span></li>)}
+    </ul>
+  )}
+  <p class="tags mono">{tags}</p>
+  {p.links.length === 0 && <p class="soon mono">link coming</p>}
+  <span class="open-cue mono" aria-hidden="true">open case file</span>
+  <template class="detail-src">
+    <div class={`d-badge mono ${tone}`}>{badge}</div>
+    <h2 class="d-title">{p.name}</h2>
+    <p class="d-sub">{p.sub}</p>
+    <ol class="d-log mono">
+      {lines.map(l => <li>{l}</li>)}
+    </ol>
+    {p.flow && <ul class="d-flow mono" aria-label="Request flow">{p.flow.map(f => <li>{f}</li>)}</ul>}
+    {p.metrics && (
+      <ul class="metrics" aria-label={`${p.name} numbers`}>
+        {p.metrics.map(m => <li><b>{m.v}</b><span>{m.l}</span></li>)}
+      </ul>
+    )}
+    <p class="tags mono">{tags}</p>
+    {p.links.length > 0
+      ? <p class="d-links mono">{p.links.map(l => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>
+      : <p class="soon mono">link coming</p>}
+  </template>
+</article>

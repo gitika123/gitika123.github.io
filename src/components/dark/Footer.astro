@@ -1,0 +1,30 @@
+---
+import { profile } from '../../data/site';
+import { nav } from '../../data/dark';
+---
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-id"><span class="mono-av" data-i="GR" aria-hidden="true"></span><span><b>{profile.name}</b><small>Software engineer · {profile.location}</small></span></p>
+      <p class="foot-note">Made with love, caffeine and more retries than I would like to admit.</p>
+    </div>
+    <nav aria-label="Sitemap" class="foot-col">
+      <h2 class="mono-l">SITEMAP</h2>
+      <ul>{nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Elsewhere" class="foot-col">
+      <h2 class="mono-l">ELSEWHERE</h2>
+      <ul>
+        <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href={profile.resume} download>Résumé</a></li>
+        <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      </ul>
+    </nav>
+    <div class="foot-col">
+      <h2 class="mono-l">STATUS</h2>
+      <div class="card status"><p><i class="dot" aria-hidden="true"></i>status: open to full-time roles</p><small>San Francisco Bay Area · open to relocate</small></div>
+    </div>
+  </div>
+  <div class="wrap foot-end"><p>© 2026 gitika rath</p></div>
+</footer>

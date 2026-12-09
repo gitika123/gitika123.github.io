@@ -1,0 +1,25 @@
+---
+import SectionHead from './SectionHead.astro';
+import { sections, askChips } from '../../data/dark';
+---
+<section class="sec" id="ask" aria-labelledby="ask-h">
+  <div class="wrap">
+    <SectionHead eyebrow={sections.ask.eyebrow} title={sections.ask.title} lede={sections.ask.lede} id="ask-h" />
+    <div class="ask card rv" id="askCard">
+      <div class="card-bar"><span class="tlb r"></span><span class="tlb y"></span><span class="tlb g"></span><span class="term-path">ask.profile · runs in your browser</span></div>
+      <div class="ask-log" id="askLog" role="log" aria-live="polite" aria-label="Conversation">
+        <div class="msg bot"><span class="who">gr</span><div class="bub"><p>Ask about my work, stack, research or availability. I answer from the facts on this page.</p></div></div>
+      </div>
+      <div class="chips" id="askChips" role="group" aria-label="Suggested questions">
+        {askChips.map((c) => <button type="button" class="chip-btn" data-q={c}>{c}</button>)}
+      </div>
+      <form class="ask-form" id="askForm" autocomplete="off">
+        <label class="sr" for="askInput">Your question</label>
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <input id="askInput" name="q" type="text" placeholder="Ask anything, e.g. kafka" maxlength="140" enterkeyhint="send" />
+        <button class="btn btn-grad btn-sm" type="submit">Ask <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      </form>
+      <p class="ask-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Answers come from my profile on this page. Nothing leaves your browser.</p>
+    </div>
+  </div>
+</section>

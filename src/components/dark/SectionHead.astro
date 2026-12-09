@@ -1,0 +1,12 @@
+---
+interface Props { eyebrow: string; title: string; lede?: string; id?: string }
+const { eyebrow, title, lede, id } = Astro.props;
+---
+<div class="sh">
+  <div class="sh-txt">
+    <p class="eyebrow rv"><span aria-hidden="true"></span>{eyebrow}</p>
+    <h2 class="h2 rv" id={id} set:html={title} />
+    {lede && <p class="lede rv" style="--i:1">{lede}</p>}
+  </div>
+  <div class="sh-act rv" style="--i:2"><slot /></div>
+</div>

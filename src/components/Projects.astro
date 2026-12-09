@@ -1,0 +1,34 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { projects, moreProjects, filters } from '../data/site';
+---
+<section class="sec work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <p class="mono label"><span>03</span> projects</p>
+    <h2 id="work-h" class="big reveal-h">Selected work.</h2>
+    <p class="work-sub">Open a project to read the case file. Hover to light a card.</p>
+
+    <div class="chips mono" role="group" aria-label="Filter projects">
+      {filters.map(f => (
+        <button class="chip" type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+
+    <div class="cards" id="cards">
+      {projects.map((p, i) => <ProjectCard project={p} big={i === 0} />)}
+    </div>
+
+    <h3 class="more-h mono">more work <span>({moreProjects.length})</span></h3>
+    <ul class="more" id="more">
+      {moreProjects.map(p => (
+        <li class="row" data-cats={p.cats.join(' ')}>
+          <div><b>{p.name}</b><span>{p.sub}. {p.body}</span></div>
+          <p class="tags mono">{p.tags.join(' · ')}</p>
+          {p.links.length > 0
+            ? <a class="mono" href={p.links[0].href} target="_blank" rel="noopener">{p.links[0].label}<span class="sr"> for {p.name}</span> ↗</a>
+            : <span class="soon mono nolink">link coming</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

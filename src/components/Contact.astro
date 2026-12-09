@@ -1,0 +1,19 @@
+---
+import { profile, copy } from '../data/site';
+---
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="warm" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="mono label"><span>05</span> contact</p>
+    <h2 id="contact-h" class="huge">{copy.contactHeading}</h2>
+    <p class="contact-lede">{copy.contactLede}</p>
+    <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <ul class="contact-links mono">
+      <li><button type="button" id="copyEmail" data-email={profile.email}>Copy email</button></li>
+      <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={profile.github} target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href={profile.resume} target="_blank" rel="noopener">Résumé (PDF)</a></li>
+    </ul>
+    <p class="foot mono">{copy.footer}</p>
+  </div>
+</section>

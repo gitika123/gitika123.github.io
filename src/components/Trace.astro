@@ -1,0 +1,46 @@
+---
+import { jobs, education, traceMeta } from '../data/site';
+---
+<section class="sec trace" id="trace" aria-labelledby="trace-h">
+  <div class="wrap">
+    <p class="mono label"><span>02</span> experience</p>
+    <h2 id="trace-h" class="big reveal-h">The trace log.</h2>
+    <p class="trace-sub mono">$ tail -f career.log</p>
+
+    <div class="log" id="log">
+      <div class="log-rail" aria-hidden="true"><i class="log-fill"></i></div>
+
+      {jobs.map(job => {
+        const m = traceMeta[job.company];
+        return (
+          <article class="entry">
+            <div class="ts mono"><time datetime={m.iso}>{m.from}</time><span>{m.to}</span></div>
+            <div class="entry-body">
+              <h3><span class="lvl lvl-info mono">INFO</span> {job.company} <small>{job.title}</small></h3>
+              <p class="sum">{job.summary}</p>
+              <ul class="lines">
+                {job.points.map((pt, i) => (
+                  <li><span class="tag mono">{m.tags[i]}</span><span class="txt" set:html={pt} /></li>
+                ))}
+              </ul>
+              <p class="tags mono">{job.tags.join(' · ')}</p>
+            </div>
+          </article>
+        );
+      })}
+
+      <article class="entry entry-edu">
+        <div class="ts mono"><span>edu</span></div>
+        <div class="entry-body">
+          <h3><span class="lvl lvl-edu mono">INIT</span> Education</h3>
+          <ul class="lines">
+            {education.map(e => (
+              <li><span class="tag mono">{e.school.split(' ')[0]}</span><span class="txt"><b>{e.school}.</b> {e.detail}</span></li>
+            ))}
+          </ul>
+        </div>
+      </article>
+      <p class="log-end mono" aria-hidden="true">&gt; <span class="caret"></span></p>
+    </div>
+  </div>
+</section>

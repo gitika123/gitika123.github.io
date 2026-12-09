@@ -1,0 +1,21 @@
+---
+import SectionHead from './SectionHead.astro';
+import { awards } from '../../data/site';
+import { sections } from '../../data/dark';
+---
+<section class="sec cv" id="awards" aria-labelledby="awards-h">
+  <div class="wrap">
+    <SectionHead eyebrow={sections.awards.eyebrow} title={sections.awards.title} lede={sections.awards.lede} id="awards-h" />
+    <ul class="aw-grid">
+      {awards.map((a, i) => (
+        <li class="card aw rv" style={`--i:${i % 2}`}>
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div>
+            <p class="mono-l">{a.y === 'cert' ? 'CERTIFICATION' : `AWARD · ${a.y}`}</p>
+            <p class="aw-t">{a.t}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
